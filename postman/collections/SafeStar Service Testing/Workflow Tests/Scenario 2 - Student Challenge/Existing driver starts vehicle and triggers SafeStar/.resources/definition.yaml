@@ -1,9 +1,21 @@
 $kind: collection
-name: Existing driver starts vehicle and triggers SafeStar
 scripts:
   - type: http:afterResponse
     code: |-
       pm.test("Status code is 200", function () {
           pm.response.to.have.status(200);
       });
+      if (request.name !== "Run") {
+          pm.test("Status code is one of the expected values", () => {
+              const expectedStatusCodes = [200, 201, 204];
+
+              pm.expect(pm.response.code).to.be.oneOf(expectedStatusCodes);
+          });
+      } else {
+
+          pm.test("Status code is 500", function () {
+              pm.response.to.have.status(500);
+          });
+      }
+    language: text/javascript
 order: 2000
